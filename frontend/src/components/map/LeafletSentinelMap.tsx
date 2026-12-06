@@ -59,16 +59,22 @@ export const LeafletSentinelMap: React.FC<LeafletSentinelMapProps> = ({
       attributionControl: false
     });
 
-    // Dark Matter tile layer from CartoDB (Fast, Free, No API Key Required)
-    const tileLayer = L.tileLayer(
-      "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+    // Native Dark Gray Canvas tile layers from Esri ArcGIS (Free, No API Key, No Watermarks)
+    L.tileLayer(
+      "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
       {
-        subdomains: "abcd",
-        maxZoom: 19,
-        className: "carto-dark-tiles"
+        maxNativeZoom: 16,
+        maxZoom: 19
       }
-    );
-    tileLayer.addTo(map);
+    ).addTo(map);
+
+    L.tileLayer(
+      "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
+      {
+        maxNativeZoom: 16,
+        maxZoom: 19
+      }
+    ).addTo(map);
 
     map.on("dragstart", () => {
       setIsFollowMode(false);
